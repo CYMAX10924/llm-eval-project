@@ -1,0 +1,21 @@
+# Python 缓存
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# 环境变量与密钥（防止误提交）
+.env
+*.env
+env.*
+secrets.*
+*api*key*.txt
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+*.bak.xlsx
+
+# Office 临时文件
+~$*
