@@ -31,7 +31,7 @@ KEY_B = _key("GLM_API_KEY")
 URL_B = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
 MODEL_B = "glm-4.7-flash"
 
-INPUT_XLSX = os.path.join("..", "data", "模型评测项目模板.xlsx")
+INPUT_XLSX = os.path.join("..", "data", "模型评测项目（DSH GLM）.xlsx")
 OUTPUT_JSONL = os.path.join("..", "data", "result_compare.jsonl")        # 两模型回答的完整数据
 OUTPUT_CSV = os.path.join("..", "data", "双模型对比打分表.csv")           # 并排对比 + 打分列
 SYSTEM_PROMPT = "你是一个客服助手，请准确、简洁地回答用户问题。"

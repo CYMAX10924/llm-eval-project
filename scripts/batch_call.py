@@ -25,7 +25,7 @@ def _key(name):
 API_KEY = _key("DEEPSEEK_API_KEY")      # 你已填好的 API Key
 API_URL = "https://api.deepseek.com/chat/completions"
 MODEL = "deepseek-flash"           # 当前官方模型名
-INPUT_XLSX = os.path.join("..", "data", "模型评测项目模板.xlsx")
+INPUT_XLSX = os.path.join("..", "data", "模型评测项目（DSH GLM）.xlsx")
 OUTPUT_JSONL = os.path.join("..", "data", "result_deepseek.jsonl")  # 输出的答案文件（JSONL）
 OUTPUT_CSV = os.path.join("..", "data", "评测集_含回答.csv")       # 带答案列的表格，Excel 可直接打开
 TEST_LIMIT = 0                     # 0 = 跑全部 100 条
