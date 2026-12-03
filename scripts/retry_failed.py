@@ -9,14 +9,24 @@ import time
 import urllib.request
 import urllib.error
 
+# 密钥从环境变量读取，切勿写死在代码中
+import os as _os
+def _key(name):
+    v = _os.environ.get(name, "")
+    if not v:
+        raise SystemExit("缺少环境变量 %s，请先设置后再运行（不要把密钥写进代码）" % name)
+    return v
+
+
 # ===== 与 batch_call_compare.py 保持一致的配置 =====
-KEY_B = _key("GLM_API_KEY")      # 如果你在对比脚本里填过，把那串 sk-xxx 复制过来
+KEY_B = _key("GLM_API_KEY")      # 与 batch_call_compare.py 用同一个环境变量
 URL_B = "https://open.bigmodel.cn/api/paas/v4/chat/completions"
 MODEL_B = "glm-4.7-flash"
 SYSTEM_PROMPT = "你是一个客服助手，请准确、简洁地回答用户问题。"
 PARAM = {"temperature": 0, "stream": False}
 DATA = "result_compare.jsonl"
-RETRY = 5          # 重试次数加大
+RETRY = 5          # 踩坑：限流时 2 次重试不够，加大到 5 次
+# 遇到 429 会指数退避等待 30/60/90 秒；曾经连夜试都不通，第二天就好了——限流有窗口期
 SLEEP = 8          # 每条间隔 8 秒，避开限流（4 条约 1 分钟）
 # =================================================
 

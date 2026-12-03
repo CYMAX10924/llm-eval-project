@@ -30,7 +30,7 @@ OUTPUT_JSONL = os.path.join("..", "data", "result_deepseek.jsonl")  # 输出的�
 OUTPUT_CSV = os.path.join("..", "data", "评测集_含回答.csv")       # 带答案列的表格，Excel 可直接打开
 TEST_LIMIT = 0                     # 0 = 跑全部 100 条
 RETRY = 2                          # 失败重试次数
-SLEEP = 0.5                        # 每条间隔秒数，避免请求过快
+SLEEP = 0.5                        # 每条间隔秒数；实测太快会触发 429 限流
 # ============================================================
 
 NS = "{http://schemas.openxmlformats.org/spreadsheetml/2006/main}"
@@ -56,6 +56,9 @@ def _col_letters(ref):
     return "".join(ch for ch in ref if ch.isalpha())
 
 
+# 踩坑记录：初版用 openpyxl 读表，本机 cmd 里报错 ModuleNotFoundError，
+# 改用 Python 自带的 zipfile + xml 解析 xlsx（xlsx 本质是 zip 包），从此零依赖。
+# 还有个坑：rels 里的 Target 已带 xl/ 前缀，别重复拼接，否则找不到 sheet。
 def read_evalset(path):
     """零依赖读取 xlsx 的『评测集』工作表（A/B/C/D 列，第 3-102 行）"""
     z = zipfile.ZipFile(path)

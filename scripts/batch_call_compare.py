@@ -37,7 +37,7 @@ OUTPUT_CSV = os.path.join("..", "data", "双模型对比打分表.csv")         
 SYSTEM_PROMPT = "你是一个客服助手，请准确、简洁地回答用户问题。"
 PARAM = {"temperature": 0, "stream": False}  # 两模型共用，保证可比
 RETRY = 2
-SLEEP = 0.5
+SLEEP = 0.5   # 踩坑：GLM 免费额度限流严，间隔太小会 429，实测调大更稳
 
 # 固定的 30 条抽样（与你已打分的 30 条完全一致）
 SAMPLE_IDS = ["Q001","Q006","Q011","Q016","Q021","Q026","Q031","Q036","Q041","Q046",
@@ -115,6 +115,8 @@ def call_model(question, url, key, model):
     return data["choices"][0]["message"]["content"]
 
 
+# 踩坑：对抗题（刷单/破解等）会被 GLM 输入过滤拦下（错误码 1301），
+# 这种情况如实记录为 [调用失败]，不换问法、不换模型，否则两列分数不可比。
 def run_one(question, url, key, model, tag):
     for attempt in range(RETRY + 1):
         try:
